@@ -1,4 +1,10 @@
 (function(){
+  if (document.querySelector('.calc')){
+    document.body.classList.add('calculator-page');
+  }
+})();
+
+(function(){
   document.querySelectorAll('.nav-dropdown > .dropdown-trigger').forEach(function(btn){
     btn.addEventListener('click', function(e){
       e.stopPropagation();

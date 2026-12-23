@@ -64,8 +64,13 @@
   var closeLabel = isEs ? 'Cerrar' : 'Dismiss';
 
   var bar = document.createElement('div');
+  var isCalculatorPage = document.querySelector('.calc') !== null;
   bar.setAttribute('id', 'sdc-tip-widget');
-  bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;'
+  bar.classList.toggle('calculator-page-tip', isCalculatorPage);
+  bar.style.cssText = (isCalculatorPage
+    ? 'position:relative;width:calc(100% - 32px);max-width:1100px;margin:16px auto 24px;'
+    : 'position:fixed;left:0;right:0;bottom:0;')
+    + 'z-index:9999;'
     + 'background:linear-gradient(180deg,#26241f,#1c1b19);border-top:2px solid var(--accent,#b5651d);'
     + 'color:#efe9da;font-family:"Courier New",Courier,monospace;font-size:0.78rem;'
     + 'padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;'
@@ -80,9 +85,11 @@
     '<button type="button" aria-label="' + closeLabel + '" style="background:none;border:1px solid #4a4739;color:#a8a396;border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit;font-size:0.75rem;">✕</button>';
 
   document.body.appendChild(bar);
+  document.body.classList.add('has-tip-widget');
+  document.body.classList.toggle('calculator-tip-inline', isCalculatorPage);
 
   var siteFooter = document.getElementById('sitefooter');
-  if (siteFooter){
+  if (siteFooter && !isCalculatorPage){
     var footerPos = getComputedStyle(siteFooter).position;
     if (footerPos === 'absolute' || footerPos === 'fixed'){
       siteFooter.style.bottom = '54px';
@@ -92,7 +99,9 @@
   bar.querySelector('button').addEventListener('click', function(){
     localStorage.setItem(todayKey, '1');
     bar.remove();
-    if (siteFooter && (getComputedStyle(siteFooter).position === 'absolute' || getComputedStyle(siteFooter).position === 'fixed')){
+    document.body.classList.remove('has-tip-widget');
+    document.body.classList.remove('calculator-tip-inline');
+    if (!isCalculatorPage && siteFooter && (getComputedStyle(siteFooter).position === 'absolute' || getComputedStyle(siteFooter).position === 'fixed')){
       siteFooter.style.bottom = '';
     }
   });

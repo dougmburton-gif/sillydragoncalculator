@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐲</text></svg>">
 <link rel="stylesheet" href="../nav-dropdown.css">
+<script src="../flystreamer-links.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9232900363298551" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FDMXQYL7T9"></script>
 <script>
@@ -123,18 +124,18 @@
     border-radius:18px; padding:16px; box-shadow:0 18px 60px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.03) inset;
     animation:calcIn .4s ease;}
   @keyframes calcIn{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;}}
-  .calc h2{font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; opacity:.75;}
+  .calc h1, .calc h2{font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; opacity:.75;}
   .display{
     background:#05060a; border:1px solid #232332; border-radius:10px;
     padding:12px 14px; margin-bottom:12px; text-align:right; min-height:74px;
     display:flex; flex-direction:column; justify-content:center; gap:2px;
   }
-  .expr{font-size:13px; color:#8f8fa8; min-height:16px; word-break:break-all;}
+  .expr{font-size:13px; color:#d5d5ea; min-height:16px; word-break:break-all;}
   .result{font-size:26px; font-weight:bold; color:var(--text); min-height:32px; word-break:break-all;}
   .keys{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
   .keys.sci{grid-template-columns:repeat(5,1fr);}
   .key{
-    background:#1e1e2a; border:1px solid #30304200; color:var(--text);
+    background:#1e1e2a; border:1px solid #4a4a62; color:#fff8ee;
     border-radius:10px; padding:12px 0; font-size:16px; cursor:pointer; font-family:inherit;
     transition:transform .08s, background .15s; user-select:none;
   }
@@ -142,11 +143,11 @@
   .key:hover{background:#2a2a3c;}
   .key:active, .key.pressed{transform:scale(.93); background:#3a3a52;}
   .key:focus-visible{outline:2px solid var(--ember-hot); outline-offset:1px;}
-  .key.op{color:var(--navy-hi);}
+  .key.op{color:#d6e4ff;}
   .key.eq{background:#12224a; color:#fff; font-weight:bold;}
   .key.eq:hover{background:var(--navy-hi);}
-  .key.fn{color:#9fc1ff; font-size:12px;}
-  .hint{font-size:10px; text-align:center; opacity:.45; margin-top:9px; letter-spacing:.3px;}
+  .key.fn{color:#e7f0ff; font-size:12px;}
+  .hint{font-size:10px; text-align:center; opacity:.9; margin-top:9px; letter-spacing:.3px;}
 
   #dragon{
     position:absolute; z-index:25; font-size:48px;
@@ -194,18 +195,24 @@
     background:radial-gradient(circle, rgba(255,194,60,.9), rgba(198,43,5,.4) 60%, transparent 75%);
     mix-blend-mode:screen; will-change:transform, opacity;}
 
-  #sitefooter{position:absolute; bottom:6px; right:10px; text-align:right; z-index:50; font-size:10px; color:rgba(243,234,216,.4); max-width:300px;}
-  #sitefooter a{color:rgba(243,234,216,.55);}
+  #sitefooter{position:absolute; bottom:6px; right:10px; text-align:right; z-index:50; font-size:10px; color:rgba(243,234,216,.85); max-width:300px; text-shadow:0 1px 3px #000;}
+  #sitefooter a{color:rgba(243,234,216,.92);}
   #sitefooter .disclaimer{margin-top:4px; font-size:9px; line-height:1.4; opacity:.85;}
   @media (prefers-reduced-motion: reduce){
     .bg-smoke,.bg-smoke2,.tongue,.spark,#floor-glow,.tail-grp,#dragon.perched,
     #dragon.flying .wing-near,#dragon.flying .wing-far{animation:none !important;}
   }
   @media (max-width:760px){
-    #calc-zone{width:88%; right:6%; top:58%;}
-    #dragon{font-size:34px;}
-    #sitenav ul{display:none;}
-    #answer-line-wrap{top:110px;}
+    html,body{height:auto; min-height:100%; overflow:auto;}
+    #stage{position:relative; min-height:1280px; overflow:visible; padding-bottom:120px;}
+    #sitenav{position:relative; flex-wrap:wrap; gap:8px; padding:8px 12px;}
+    #sitenav ul{display:flex; width:100%;}
+    #sitenav a.tab-link, #sitenav .dropdown-trigger{font-size:14px; padding:8px 10px; text-shadow:none;}
+    #intro{position:relative; top:auto; left:auto; right:auto; margin:12px 6% 8px;}
+    #answer-line-wrap{position:relative; top:auto; left:auto; right:auto; margin:8px 6% 16px;}
+    #calc-zone{position:relative; width:92%; right:auto; left:4%; top:auto; transform:none; margin:0 0 24px;}
+    #dragon{font-size:34px; left:auto; right:4%; top:auto;}
+    #sitefooter{position:relative; right:auto; bottom:auto; max-width:92%; text-align:left; margin:12px 4% 24px;}
   }
 </style>
 </head>
@@ -304,7 +311,7 @@
 
   <main id="calc-zone">
     <section class="calc" id="calc-scientific" data-calc="scientific">
-      <h2>Científica · dragón azul marino</h2>
+      <h1>Científica · dragón azul marino</h1>
       <div class="display"><div class="expr" id="s-expr">&nbsp;</div><div class="result" id="s-res">0</div></div>
       <div class="keys sci" id="s-keys">
         <button class="key fn" data-k="sin(">sin</button><button class="key fn" data-k="cos(">cos</button>
@@ -331,7 +338,7 @@
       <p style="font-size:0.7rem; text-align:center; margin-top:10px;"><a href="https://www.amazon.com/s?k=scientific+calculator&tag=sillydragonca-20" target="_blank" rel="sponsored noopener" style="color:var(--accent);">🧮 Sin batería, sin problema — compra calculadoras científicas →</a></p>
   </main>
 
-  <div id="sitefooter">&copy; Calculadora Dragón &middot; <a href="privacy.html">Política de Privacidad</a> &middot; <a href="../about.html">Acerca de</a> &middot; <a href="../contact.html">Contacto</a> &middot; <a href="../blog.html">Blog</a> &middot; <a href="../scientific.html">English</a> <img src="https://hits.sh/sillydragoncalculator.com.svg?style=flat-square&amp;label=visitas&amp;color=b5651d" alt="contador de visitas" style="vertical-align:middle;height:13px;opacity:.85;">
+  <div id="sitefooter">&copy; Calculadora Dragón &middot; <a href="privacy.html">Política de Privacidad</a> &middot; <a href="../about.html">Acerca de</a> &middot; <a href="../contact.html">Contacto</a> &middot; <a href="../blog.html">Blog</a> &middot; <a href="../christmas.html">Vista previa de FLYSTREAMer</a> &middot; <a data-flystreamer-link hidden class="flystreamer-link" aria-label="Visitar FLYSTREAMer">FLYSTREAMer</a> &middot; <a href="../scientific.html">English</a> <img src="https://hits.sh/sillydragoncalculator.com.svg?style=flat-square&amp;label=visitas&amp;color=b5651d" alt="contador de visitas" style="vertical-align:middle;height:13px;opacity:.85;">
     <p class="disclaimer">Esta calculadora se ofrece solo con fines informativos generales y no sustituye el asesoramiento profesional. Los resultados son estimaciones — Calculadora Dragón no se hace responsable de las decisiones tomadas con base en estos resultados. Como Afiliado de Amazon, Calculadora Dragón gana por compras que califiquen.</p>
   </div>
 </div>
@@ -711,10 +718,12 @@
   });
 
   document.addEventListener('keydown', e=>{
+    if (e.key === 'Tab') return;
+    if (e.key === 'Enter' && e.target.closest('a,button,input,textarea,select,[contenteditable="true"]')) return;
+    if (e.target.closest('input,textarea,select,[contenteditable="true"]')) return;
     const kmap = {'*':'×','/':'÷','-':'−','x':'×','X':'×'};
     let k = e.key;
     if (k === 'Enter' || k === '=' ) { e.preventDefault(); handleKeyPress('='); return; }
-    if (k === 'Tab'){ e.preventDefault(); handleKeyPress('='); return; }
     if (k === 'Backspace'){ e.preventDefault(); handleKeyPress('⌫'); return; }
     if (k === 'Escape' || k==='c' || k==='C'){ handleKeyPress('C'); return; }
     if (kmap[k]) k = kmap[k];

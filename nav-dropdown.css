@@ -25,6 +25,9 @@
 .theme-horoscope{ color:#9b6fc9 !important; }
 .theme-numerology{ color:#6fc9a0 !important; }
 .theme-toppicks{ color:#e0a85a !important; }
+#sitefooter a.flystreamer-link{ color:#ffe08a; font-weight:700; text-decoration:underline; }
+body[data-theme="light"] #sitefooter a.flystreamer-link{ color:#783900; }
+a[data-flystreamer-link][hidden]{ display:none !important; }
 
 /* ============ WEATHER TAB EFFECTS (shared) ============ */
 #weatherFlash{
@@ -56,10 +59,10 @@
   box-shadow:0 2px 6px rgba(0,0,0,0.15);
 }
 .social-proof-banner.side{
-  display:block; position:absolute; bottom:112px; left:0; z-index:50;
+  display:block; position:absolute; bottom:88px; left:0; right:auto; top:auto; z-index:12;
   background:#000; color:#eaf2ff; border:1px solid rgba(255,255,255,0.15);
   font-size:13px; line-height:1.5; padding:14px 18px; border-radius:2px;
-  width:270px; text-align:left;
+  width:240px; text-align:left;
 }
 @media (max-width:760px){
   .social-proof-banner.side{ display:none; }
@@ -111,4 +114,34 @@
 @media (max-width:760px){
   #shareToggle{ font-size:0.7rem; padding:12px 6px; }
   #shareMenu{ min-width:130px; }
+  #shareWidget{ top:auto; bottom:72px; transform:none; }
+  html, body{ overflow:auto; }
+  body{ padding-bottom:88px; }
+  #sitefooter{ max-width:calc(100% - 24px); }
+}
+
+body.has-tip-widget:not(.calculator-tip-inline){ padding-bottom:88px; }
+#sdc-tip-widget{ max-height:34vh; overflow:auto; }
+#sdc-tip-widget.calculator-page-tip{ max-height:none; overflow:visible; }
+body.calculator-page #shareWidget,
+body.calculator-page #blogQuickLink{
+  position:relative;
+  top:auto;
+  right:auto;
+  bottom:auto;
+  left:auto;
+  transform:none;
+  display:inline-block;
+  vertical-align:top;
+  margin:12px 16px;
+}
+body.calculator-page #shareToggle{
+  writing-mode:horizontal-tb;
+  border-radius:8px;
+  padding:10px 14px;
+}
+body.calculator-page #shareMenu{
+  position:static;
+  margin-top:8px;
+  border-radius:10px;
 }

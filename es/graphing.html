@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐲</text></svg>">
 <link rel="stylesheet" href="../nav-dropdown.css">
+<script src="../flystreamer-links.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9232900363298551" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FDMXQYL7T9"></script>
 <script>
@@ -123,7 +124,8 @@
     border-radius:18px; padding:16px; box-shadow:0 18px 60px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.03) inset;
     animation:calcIn .4s ease;}
   @keyframes calcIn{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;}}
-  .calc h2{font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; opacity:.75;}
+  .calc h1, .calc h2{font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; opacity:.75;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
   .func-row{display:flex; gap:8px; margin-bottom:10px;}
   .func-row .prefix{
     display:flex; align-items:center; justify-content:center;
@@ -158,7 +160,7 @@
     background:#2a2a3c; color:var(--text); font-weight:bold; font-size:1rem; cursor:pointer;
   }
   .zoom-row button:hover{ background:#3a3a52; }
-  .hint{font-size:10px; text-align:center; opacity:.45; margin-top:9px; letter-spacing:.3px;}
+  .hint{font-size:10px; text-align:center; opacity:.9; margin-top:9px; letter-spacing:.3px;}
 
   #dragon{
     position:absolute; z-index:25; font-size:48px;
@@ -206,18 +208,24 @@
     background:radial-gradient(circle, rgba(255,194,60,.9), rgba(198,43,5,.4) 60%, transparent 75%);
     mix-blend-mode:screen; will-change:transform, opacity;}
 
-  #sitefooter{position:absolute; bottom:6px; right:10px; text-align:right; z-index:50; font-size:10px; color:rgba(243,234,216,.4); max-width:300px;}
-  #sitefooter a{color:rgba(243,234,216,.55);}
+  #sitefooter{position:absolute; bottom:6px; right:10px; text-align:right; z-index:50; font-size:10px; color:rgba(243,234,216,.85); max-width:300px; text-shadow:0 1px 3px #000;}
+  #sitefooter a{color:rgba(243,234,216,.92);}
   #sitefooter .disclaimer{margin-top:4px; font-size:9px; line-height:1.4; opacity:.85;}
   @media (prefers-reduced-motion: reduce){
     .bg-smoke,.bg-smoke2,.tongue,.spark,#floor-glow,.tail-grp,#dragon.perched,
     #dragon.flying .wing-near,#dragon.flying .wing-far{animation:none !important;}
   }
   @media (max-width:760px){
-    #calc-zone{width:92%; right:4%; top:60%;}
-    #dragon{font-size:34px;}
-    #sitenav ul{display:none;}
-    #answer-line-wrap{top:110px;}
+    html,body{height:auto; min-height:100%; overflow:auto;}
+    #stage{position:relative; min-height:1280px; overflow:visible; padding-bottom:120px;}
+    #sitenav{position:relative; flex-wrap:wrap; gap:8px; padding:8px 12px;}
+    #sitenav ul{display:flex; width:100%;}
+    #sitenav a.tab-link, #sitenav .dropdown-trigger{font-size:14px; padding:8px 10px; text-shadow:none;}
+    #intro{position:relative; top:auto; left:auto; right:auto; margin:12px 6% 8px;}
+    #answer-line-wrap{position:relative; top:auto; left:auto; right:auto; margin:8px 6% 16px;}
+    #calc-zone{position:relative; width:92%; right:auto; left:4%; top:auto; transform:none; margin:0 0 24px;}
+    #dragon{font-size:34px; left:auto; right:4%; top:auto;}
+    #sitefooter{position:relative; right:auto; bottom:auto; max-width:92%; text-align:left; margin:12px 4% 24px;}
   }
 </style>
 </head>
@@ -316,17 +324,19 @@
 
   <main id="calc-zone">
     <section class="calc" id="calc-graphing">
-      <h2>Gráfica &middot; dragón plateado</h2>
+      <h1>Gráfica &middot; dragón plateado</h1>
       <div class="func-row">
         <div class="prefix">y =</div>
-        <input type="text" id="func-input" autocomplete="off" spellcheck="false" placeholder="ej. x^2, sin(x), 2x+1">
+        <label class="sr-only" for="func-input">Función para graficar</label>
+        <input type="text" id="func-input" aria-label="Función para graficar" autocomplete="off" spellcheck="false" placeholder="ej. x^2, sin(x), 2x+1">
       </div>
       <div class="btn-row">
         <button id="graphBtn">Graficar</button>
         <button class="ghost" id="clearBtn">Borrar</button>
       </div>
       <div id="graph-wrap">
-        <canvas id="graph-canvas" width="360" height="210"></canvas>
+        <canvas id="graph-canvas" width="360" height="210" role="img" aria-labelledby="graph-description"></canvas>
+        <p id="graph-description" class="sr-only" aria-live="polite">Escribe una función para representarla en el plano.</p>
         <div id="graph-error">&#128009; &iexcl;ROAR!</div>
       </div>
       <div class="zoom-row">
@@ -339,7 +349,7 @@
       <p style="font-size:0.7rem; text-align:center; margin-top:10px;"><a href="https://www.amazon.com/s?k=graphing+calculator&tag=sillydragonca-20" target="_blank" rel="sponsored noopener" style="color:var(--accent);">📈 Grafica ahora, sin pánico después — compra calculadoras gráficas →</a></p>
   </main>
 
-  <div id="sitefooter">&copy; Calculadora Dragón &middot; <a href="privacy.html">Política de Privacidad</a> &middot; <a href="../about.html">Acerca de</a> &middot; <a href="../contact.html">Contacto</a> &middot; <a href="../blog.html">Blog</a> &middot; <a href="../graphing.html">English</a> <img src="https://hits.sh/sillydragoncalculator.com.svg?style=flat-square&amp;label=visitas&amp;color=b5651d" alt="contador de visitas" style="vertical-align:middle;height:13px;opacity:.85;">
+  <div id="sitefooter">&copy; Calculadora Dragón &middot; <a href="privacy.html">Política de Privacidad</a> &middot; <a href="../about.html">Acerca de</a> &middot; <a href="../contact.html">Contacto</a> &middot; <a href="../blog.html">Blog</a> &middot; <a href="../christmas.html">Vista previa de FLYSTREAMer</a> &middot; <a data-flystreamer-link hidden class="flystreamer-link" aria-label="Visitar FLYSTREAMer">FLYSTREAMer</a> &middot; <a href="../graphing.html">English</a> <img src="https://hits.sh/sillydragoncalculator.com.svg?style=flat-square&amp;label=visitas&amp;color=b5651d" alt="contador de visitas" style="vertical-align:middle;height:13px;opacity:.85;">
     <p class="disclaimer">Esta calculadora se ofrece solo con fines informativos y educativos generales y no sustituye el asesoramiento profesional. Los resultados son estimaciones — Calculadora Dragón no se hace responsable de las decisiones tomadas con base en estos resultados. Como Afiliado de Amazon, Calculadora Dragón gana por compras que califiquen.</p>
   </div>
 </div>
@@ -668,6 +678,17 @@
   const ctx = canvas.getContext('2d');
   const errBox = document.getElementById('graph-error');
   const zoomLabel = document.getElementById('zoomLabel');
+  const graphDescription = document.getElementById('graph-description');
+
+  function describeGraph(raw, success){
+    if (!raw){
+      graphDescription.textContent = 'Escribe una función para representarla en el plano.';
+      return;
+    }
+    graphDescription.textContent = success
+      ? `Gráfica de y = ${raw}. Ambos ejes van de -${range} a ${range}.`
+      : `No se pudo representar y = ${raw}. Revisa la expresión e inténtalo de nuevo.`;
+  }
 
   function toPx(x, y){
     const w = canvas.width, h = canvas.height;
@@ -739,8 +760,9 @@
 
   function graphIt(){
     const raw = document.getElementById('func-input').value.trim();
-    if (!raw){ drawAxes(); return; }
+    if (!raw){ drawAxes(); describeGraph('', false); return; }
     const ok = plot(raw);
+    describeGraph(raw, ok);
     if (ok) exhaleAnswer('y = ' + raw);
   }
 
@@ -749,18 +771,19 @@
     document.getElementById('func-input').value = '';
     drawAxes();
     errBox.style.display = 'none';
+    describeGraph('', false);
   });
   document.getElementById('zoomInBtn').addEventListener('click', ()=>{
     range = Math.max(1, range/2);
     zoomLabel.textContent = `[-${range}, ${range}]`;
     const raw = document.getElementById('func-input').value.trim();
-    if (raw) plot(raw); else drawAxes();
+    if (raw) describeGraph(raw, plot(raw)); else { drawAxes(); describeGraph('', false); }
   });
   document.getElementById('zoomOutBtn').addEventListener('click', ()=>{
     range = Math.min(100, range*2);
     zoomLabel.textContent = `[-${range}, ${range}]`;
     const raw = document.getElementById('func-input').value.trim();
-    if (raw) plot(raw); else drawAxes();
+    if (raw) describeGraph(raw, plot(raw)); else { drawAxes(); describeGraph('', false); }
   });
 
   const funcInput = document.getElementById('func-input');

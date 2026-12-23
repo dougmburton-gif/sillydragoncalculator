@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐲</text></svg>">
 <link rel="stylesheet" href="../nav-dropdown.css">
+<script src="../flystreamer-links.js" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9232900363298551" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FDMXQYL7T9"></script>
 <script>
@@ -180,7 +181,8 @@
   }
 
   #tabs{position:absolute; top:126px; left:50%; transform:translateX(-50%);
-    display:flex; gap:10px; z-index:40;}
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px; z-index:40;
+    width:min(92%, 720px);}
   .tab{
     background:var(--panel); border:1px solid var(--panel-edge); color:var(--text);
     padding:9px 18px; border-radius:999px; cursor:pointer; font-size:14px;
@@ -255,7 +257,7 @@
   #calc-mortgage .key.op{color:var(--green-hi);}
   #calc-scientific .key.eq{background:#12224a;}
   #calc-scientific .key.eq:hover{background:var(--navy-hi);}
-  .hint{font-size:10px; text-align:center; opacity:.55; margin-top:9px; letter-spacing:.3px;}
+  .hint{font-size:10px; text-align:center; opacity:.9; margin-top:9px; letter-spacing:.3px;}
 
   #dragon{
     position:absolute; z-index:25; font-size:60px;
@@ -302,20 +304,30 @@
     background:radial-gradient(circle, rgba(255,194,60,.9), rgba(198,43,5,.4) 60%, transparent 75%);
     mix-blend-mode:screen; will-change:transform, opacity;}
 
-  #sitefooter{position:absolute; bottom:6px; right:10px; text-align:right; z-index:50; font-size:10px; color:rgba(243,234,216,.4); max-width:300px;}
-  #sitefooter a{color:rgba(243,234,216,.55);}
+  #sitefooter{position:absolute; bottom:6px; right:10px; text-align:right; z-index:50; font-size:10px; color:rgba(243,234,216,.85); max-width:300px; text-shadow:0 1px 3px #000;}
+  #sitefooter a{color:rgba(243,234,216,.92);}
   #sitefooter .disclaimer{margin-top:4px; font-size:9px; line-height:1.4; opacity:.85;}
   @media (prefers-reduced-motion: reduce){
     .bg-smoke,.tongue,.spark,#floor-glow,.tail-grp,#dragon.perched,
     #dragon.flying .wing-near,#dragon.flying .wing-far{animation:none !important;}
   }
   @media (max-width:760px){
-    #calc-zone{width:88%; right:6%;}
+    html,body{height:auto; min-height:100%; overflow:auto;}
+    #stage{position:relative; min-height:1400px; overflow:visible; padding-bottom:140px;}
+    #calc-zone{position:relative; width:92%; right:auto; left:4%; top:auto; transform:none; margin:0 0 24px;}
     #dragon{font-size:38px;}
-    #sitenav ul{display:none;}
-    #tagline-block{top:40px;}
-    #tabs{top:108px;}
-    #answer-line-wrap{top:180px;}
+    #sitenav{position:relative; flex-wrap:wrap; gap:8px; padding:8px 12px;}
+    #sitenav ul{display:flex; width:100%;}
+    #sitenav a.tab-link, #sitenav .dropdown-trigger, #sitenav .home-link{font-size:14px; padding:8px 10px; text-shadow:none;}
+    #tagline-block{position:relative; top:auto; left:auto; right:auto; margin:8px 6% 4px;}
+    #tabs{position:relative; top:auto; left:4%; transform:none; width:92%; flex-wrap:wrap; justify-content:center; margin:4px 0 8px;}
+    #answer-line-wrap{position:relative; top:auto; left:auto; right:auto; margin:4px 6% 10px;}
+    #welcome-dragon{display:none;}
+    .calc{padding:8px; background:#15151df2;}
+    .display{padding:6px 8px; margin-bottom:6px; min-height:48px;}
+    .keys{gap:4px;}
+    .key{padding:5px 0; font-size:13px;}
+    #sitefooter{position:relative; right:auto; bottom:auto; max-width:92%; text-align:left; margin:12px 4% 24px;}
   }
 </style>
 </head>
@@ -367,6 +379,8 @@
     </ul>
   </nav>
 
+  <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;">Calculadora Silly Dragon — calculadoras, juegos y herramientas escolares gratis</h1>
+
   <div id="tagline-block">
     <div class="tagline"><span class="tagline-flame">🐲🔥</span>Lo Que Vives, Lo Exhalamos</div>
     <div class="moment-line">✨ Horóscopo Diario — una lectura nueva para los 12 signos, cada día — <a href="horoscope.html">ver la de hoy →</a></div>
@@ -410,6 +424,7 @@
     <button class="tab" data-calc="mortgage">🟢 Hipoteca</button>
     <button class="tab" data-calc="scientific">🔵 Científica</button>
     <a class="tab hobbyfarm-tab" href="hobbyfarm.html"><span class="dot"></span>Granja Hobby</a>
+    <a class="tab" href="../christmas.html">Postales de Navidad</a>
   </nav>
 
   <div id="answer-line-wrap">
@@ -472,7 +487,7 @@
         <button class="key" data-k="0">0</button><button class="key" data-k=".">.</button>
         <button class="key eq" data-k="=">=</button>
       </div>
-      <p class="hint">Escribe en tu teclado — el dragón inhala cada tecla. Enter, Tab o = hace que exhale la respuesta.</p>
+      <p class="hint">Escribe en tu teclado — el dragón inhala cada tecla. Enter o = hace que exhale la respuesta. Tab pasa al siguiente control.</p>
     </section>
 
     <section class="calc" id="calc-mortgage" data-calc="mortgage">
@@ -491,7 +506,7 @@
         <button class="key" data-k="0">0</button><button class="key" data-k=".">.</button>
         <button class="key eq" data-k="=">=</button>
       </div>
-      <p class="hint">▼ o Tab cambia de campo. Enter o = calcula — el dragón exhala fuego con signos de dólar.</p>
+      <p class="hint">▼ cambia de campo. Enter o = calcula — el dragón exhala fuego con signos de dólar. Tab pasa al siguiente control.</p>
     </section>
 
     <section class="calc" id="calc-scientific" data-calc="scientific">
@@ -521,7 +536,7 @@
     </section>
   </main>
 
-  <div id="sitefooter">&copy; Calculadora Dragón &middot; <a href="privacy.html">Política de Privacidad</a> &middot; <a href="../about.html">Acerca de</a> &middot; <a href="../contact.html">Contacto</a> &middot; <a href="../blog.html">Blog</a> &middot; <a href="hobbyfarm.html">Granja Hobby</a> &middot; <a href="../index.html">English</a> <img src="https://hits.sh/sillydragoncalculator.com.svg?style=flat-square&amp;label=visitas&amp;color=b5651d" alt="contador de visitas" style="vertical-align:middle;height:13px;opacity:.85;">
+  <div id="sitefooter">&copy; Calculadora Dragón &middot; <a href="privacy.html">Política de Privacidad</a> &middot; <a href="../about.html">Acerca de</a> &middot; <a href="../contact.html">Contacto</a> &middot; <a href="../blog.html">Blog</a> &middot; <a href="../christmas.html">Vista previa de FLYSTREAMer</a> &middot; <a data-flystreamer-link hidden class="flystreamer-link" aria-label="Visitar FLYSTREAMer">FLYSTREAMer</a> &middot; <a href="hobbyfarm.html">Granja Hobby</a> &middot; <a href="../index.html">English</a> <img src="https://hits.sh/sillydragoncalculator.com.svg?style=flat-square&amp;label=visitas&amp;color=b5651d" alt="contador de visitas" style="vertical-align:middle;height:13px;opacity:.85;">
     <p class="disclaimer">Estas herramientas se ofrecen solo con fines informativos y educativos generales y no sustituyen el asesoramiento financiero, fiscal o legal profesional. Los resultados son estimaciones — verifica cualquier cosa importante con un profesional calificado antes de tomar decisiones. Calculadora Dragón no se hace responsable de las decisiones tomadas con base en estos resultados.</p>
   </div>
 </div>
@@ -959,12 +974,12 @@
 
   document.addEventListener('keydown', e=>{
     if (e.target.closest('#tabs')) return;
+    if (e.key === 'Tab') return;
+    if (e.key === 'Enter' && e.target.closest('a,button,input,textarea,select,[contenteditable="true"]')) return;
+    if (e.target.closest('input,textarea,select,[contenteditable="true"]')) return;
     const kmap = {'*':'×','/':'÷','-':'−','x':'×','X':'×'};
     let k = e.key;
     if (k === 'Enter' || k === '=' ) { e.preventDefault(); handleKeyPress('='); return; }
-    if (k === 'Tab'){ e.preventDefault();
-      if (current==='mortgage'){ handleKeyPress('▼'); } else { handleKeyPress('='); }
-      return; }
     if (k === 'Backspace'){ e.preventDefault(); handleKeyPress('⌫'); return; }
     if (k === 'Escape' || k==='c' || k==='C'){ handleKeyPress('C'); return; }
     if (kmap[k]) k = kmap[k];
